@@ -1,0 +1,17 @@
+[package]
+name = "strict-roman"
+version = "0.1.0"
+edition = "2021"
+authors = ["Hugo C."]
+description = "Strict Roman numeral converter with subtractive validation"
+license = "MIT"
+
+[lib]
+name = "roman_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "roman"
+path = "src/main.rs"
+
+[dependencies]
