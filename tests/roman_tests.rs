@@ -55,3 +55,11 @@ fn formats_canonical_values() {
     assert_eq!(int_to_roman(1994), Ok("MCMXCIV".to_string()));
     assert_eq!(int_to_roman(3999), Ok("MMMCMXCIX".to_string()));
 }
+
+#[test]
+fn round_trips_every_supported_value() {
+    for value in 1..=3999 {
+        let numeral = int_to_roman(value).expect("supported value");
+        assert_eq!(roman_to_int(&numeral), Ok(value));
+    }
+}
